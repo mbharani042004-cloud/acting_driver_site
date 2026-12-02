@@ -228,7 +228,79 @@ input, select, textarea { font-family: inherit; font-size: 0.95rem; }
 
 /* ─── SECTION COMMON ─── */
 .section { padding: 96px 24px; }
-.testimonials-spread-section { padding: 20px 24px 16px; }
+.testimonials-spread-section { padding: 36px 24px 28px; }
+.why-choose-grid {
+  max-width: 940px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 36px;
+  align-items: center;
+}
+.why-choose-content { text-align: left; }
+.why-choose-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--route);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.why-choose-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--verified);
+  border-radius: 50%;
+}
+.why-choose-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.why-choose-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.why-choose-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.why-choose-item:hover {
+  transform: translateX(4px);
+  border-color: rgba(234, 164, 40, 0.45);
+  box-shadow: 0 4px 12px rgba(234, 164, 40, 0.08);
+}
+.why-choose-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-gold);
+  box-shadow: 0 0 0 4px rgba(234, 164, 40, 0.16);
+  flex-shrink: 0;
+}
+.why-choose-cards {
+  display: flex;
+  justify-content: center;
+}
 .section-header { margin-bottom: 36px; }
 .section-header h2 {
   font-family: var(--font-display);
@@ -1163,7 +1235,17 @@ input, select, textarea { font-family: inherit; font-size: 0.95rem; }
   .receipts-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
+@media (max-width: 900px) {
+  .why-choose-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    max-width: 480px;
+  }
+  .why-choose-content { text-align: center; }
+  .why-choose-item { text-align: left; }
+}
 @media (max-width: 768px) {
+  .why-choose-title { font-size: 1.9rem; }
   .hero-luxury {
     padding: 64px 20px 56px;
     min-height: auto;

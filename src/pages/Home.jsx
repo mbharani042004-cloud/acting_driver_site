@@ -190,31 +190,32 @@ export default function Home() {
       {/* Driver Packages */}
       <CustomPack />
 
-      {/* Testimonials — Card Spread */}
+      {/* Why Choose Ottuner & Testimonials */}
       <section className="testimonials-spread-section" style={{ background: 'var(--surface)' }}>
-        <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto', textAlign: 'center' }}>
-          <div className="section-header">
-            <h2>Why Choose Ottuner?</h2>
-            <ul
-              style={{
-                listStyleType: 'disc',
-                textAlign: 'left',
-                display: 'inline-block',
-                margin: '16px auto 0',
-                paddingLeft: '22px',
-                color: 'var(--text-secondary)',
-                fontSize: '1.05rem',
-                lineHeight: '1.8',
-              }}
-            >
-              <li>Professional and experienced drivers</li>
-              <li>Reliable and convenient services</li>
-              <li>Flexible driving assistance</li>
-              <li>Customer-focused support</li>
-              <li>Comfortable and safe travel</li>
+        <div className="why-choose-grid">
+          <div className="why-choose-content">
+            <span className="why-choose-eyebrow">
+              <span className="why-choose-eyebrow-dot" aria-hidden="true" />
+              Why Ottuner
+            </span>
+            <h2 className="why-choose-title">Why Choose Ottuner?</h2>
+            <ul className="why-choose-list">
+              {[
+                'Professional and experienced drivers',
+                'Reliable and convenient services',
+                'Flexible driving assistance',
+                'Customer-focused support',
+                'Comfortable and safe travel',
+              ].map((item) => (
+                <li className="why-choose-item" key={item}>
+                  <span className="why-choose-bullet" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
             </ul>
           </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
+
+          <div className="why-choose-cards">
             <CardSpread cards={testimonials} />
           </div>
         </div>
