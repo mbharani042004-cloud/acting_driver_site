@@ -31,7 +31,7 @@ export const HeroSection = () => {
 
           {/* Supporting Narrative */}
           <p className="text-base sm:text-lg text-[#D4D4D4] leading-relaxed max-w-xl font-normal">
-            Enjoy the comfort and familiarity of your own automobile while our disciplined, background-verified acting drivers take the wheel. From daily city gridlock to scenic weekend highway tours and high-profile corporate delegates.
+            Enjoy comfortable and hassle-free journeys with Ottuner. We provide reliable acting driver services in Chennai, connecting you with experienced and professional acting drivers for your daily travel needs. Whether you need personal driver services for family outings, temporary driver services for short trips, or experienced drivers in Chennai for business transportation, Ottuner makes every journey safe, convenient, and stress-free. Choose professional driving assistance and travel with complete peace of mind.
           </p>
 
           {/* Action CTAs */}
