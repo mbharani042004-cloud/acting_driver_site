@@ -16,7 +16,7 @@ const services = [
     id: 'airport',
     label: 'Airport',
     title: 'Airport Transfers',
-    desc: 'Punctual drivers for early morning flights and late-night arrivals. We track your flight timing and adjust pickup accordingly.',
+    desc: "Enjoy comfortable and hassle-free airport journeys with Ottuner's professional acting driver services in Chennai. Our experienced drivers ensure punctual pickups and drop-offs for early morning flights and late-night arrivals.",
     features: [
       'Flight timing aware pickup',
       'Meet & greet at arrivals',
