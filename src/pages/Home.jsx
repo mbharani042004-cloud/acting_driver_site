@@ -194,8 +194,25 @@ export default function Home() {
       <section className="testimonials-spread-section" style={{ background: 'var(--surface)' }}>
         <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto', textAlign: 'center' }}>
           <div className="section-header">
-            <h2>What our customers say</h2>
-            <p>Real trips, real people. Click or use arrows to browse reviews.</p>
+            <h2>Why Choose Ottuner?</h2>
+            <ul
+              style={{
+                listStyleType: 'disc',
+                textAlign: 'left',
+                display: 'inline-block',
+                margin: '16px auto 0',
+                paddingLeft: '22px',
+                color: 'var(--text-secondary)',
+                fontSize: '1.05rem',
+                lineHeight: '1.8',
+              }}
+            >
+              <li>Professional and experienced drivers</li>
+              <li>Reliable and convenient services</li>
+              <li>Flexible driving assistance</li>
+              <li>Customer-focused support</li>
+              <li>Comfortable and safe travel</li>
+            </ul>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <CardSpread cards={testimonials} />
