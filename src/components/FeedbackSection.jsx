@@ -18,8 +18,7 @@ export default function FeedbackSection() {
           </h2>
 
           <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
-            We value your feedback. Share your experience with our acting driver service
-            and help us provide better service to every customer.
+            At Ottuner, customer satisfaction is our priority. We value your feedback about our professional acting drivers and acting driver services in Chennai.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
