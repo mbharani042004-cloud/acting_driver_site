@@ -194,10 +194,7 @@ export default function Home() {
       <section className="testimonials-spread-section" style={{ background: 'var(--surface)' }}>
         <div className="why-choose-grid">
           <div className="why-choose-content">
-            <span className="why-choose-eyebrow">
-              <span className="why-choose-eyebrow-dot" aria-hidden="true" />
-              Why Ottuner
-            </span>
+
             <h2 className="why-choose-title">Why Choose Ottuner?</h2>
             <ul className="why-choose-list">
               {[
@@ -216,6 +213,9 @@ export default function Home() {
           </div>
 
           <div className="why-choose-cards">
+            <div className="why-choose-cards-header">
+              <h2 className="why-choose-title">Reviews from Customers</h2>
+            </div>
             <CardSpread cards={testimonials} />
           </div>
         </div>
