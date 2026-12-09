@@ -142,8 +142,9 @@ function doPost(e) {
 
     // Smart lookup: matches exact key or case/format-insensitive key
     function getVal(key) {
-      if (data[key] !== undefined && data[key] !== null) return data[key];
       var cleanKey = String(key).toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!cleanKey || cleanKey === 'sheet' || cleanKey === 'hpfield') return '';
+      if (data[key] !== undefined && data[key] !== null) return data[key];
       for (var d in data) {
         if (d.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanKey) {
           return data[d];
