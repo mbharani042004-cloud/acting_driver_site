@@ -40,9 +40,9 @@ var REQUIRED_HEADERS = {
   ],
   Feedback: ['submittedAt', 'date', 'name', 'phone', 'message'],
   Driver: [
-    'Full Name', 'Mobile Number', 'Email Address', 'City',
-    'Years of Experience', 'Services You Can Offer', 'About Yourself',
-    'Date', 'Status', 'Submitted At'
+    'FULL NAME', 'MOBILE NUMBER', 'CITY', 'YEARS OF EXPERIENCE',
+    'SERVICES YOU CAN OFFER', 'EMAIL ADDRESS', 'ABOUT YOURSELF',
+    'DATE', 'STATUS', 'SUBMITTED AT'
   ]
 };
 
