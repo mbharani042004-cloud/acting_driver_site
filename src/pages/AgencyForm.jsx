@@ -27,11 +27,17 @@ export default function AgencyForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (form.services.length === 0) {
+      alert('Please select at least one service you can offer.');
+      return;
+    }
     setLoading(true);
     try {
       const { submitAgencyApplication } = await import('../services/submitToSheets');
       await submitAgencyApplication(form);
-    } catch {}
+    } catch (err) {
+      console.error('Failed to submit driver registration:', err);
+    }
     setLoading(false);
     setSubmitted(true);
   };

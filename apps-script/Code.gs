@@ -16,6 +16,9 @@
  * The Driver tab's "licence" column contains a clickable Google Drive link.
  */
 
+var SPREADSHEET_ID = '11GtOR2ebTptR9SvmLCvDF3AzjiOKgTVvZ3sSMoKx98E';
+var DRIVER_SHEET_GID = 625481757;
+
 var TABS = {
   Booking: 'Booking',
   Feedback: 'Feedback',
@@ -38,9 +41,32 @@ var REQUIRED_HEADERS = {
   Feedback: ['submittedAt', 'date', 'name', 'phone', 'message'],
   Driver: [
     'submittedAt', 'date', 'status', 'fullName', 'mobile', 'email',
-    'city', 'experience', 'services', 'licence', 'licenceName', 'about'
+    'city', 'experience', 'services', 'about'
   ]
 };
+
+function findSheet_(ss, tabName, key) {
+  var exact = ss.getSheetByName(tabName);
+  if (exact) return exact;
+
+  var cleanTarget = String(tabName).trim().toLowerCase();
+  var sheets = ss.getSheets();
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].getName().trim().toLowerCase() === cleanTarget) {
+      return sheets[i];
+    }
+  }
+
+  if (key === 'Driver' && DRIVER_SHEET_GID) {
+    for (var j = 0; j < sheets.length; j++) {
+      if (sheets[j].getSheetId() === DRIVER_SHEET_GID) {
+        return sheets[j];
+      }
+    }
+  }
+
+  return ss.insertSheet(tabName);
+}
 
 function doPost(e) {
   try {
@@ -72,20 +98,28 @@ function doPost(e) {
     }
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var sheet = ss.getSheetByName(tabName) || ss.insertSheet(tabName);
+    if (!ss || (SPREADSHEET_ID && ss.getId() !== SPREADSHEET_ID)) {
+      ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    }
+
+    var sheet = findSheet_(ss, tabName, key);
+
+    var incomingKeys = Object.keys(data).filter(function (k) {
+      return k !== 'sheet' && k !== 'hp_field';
+    });
 
     // First row of a new tab becomes the header.
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(Object.keys(data).map(String));
+      var initialHeaders = (REQUIRED_HEADERS[tabName] && REQUIRED_HEADERS[tabName].length)
+        ? REQUIRED_HEADERS[tabName]
+        : incomingKeys;
+      sheet.appendRow(initialHeaders.map(String));
     }
 
     var headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
 
     // Ensure all required and incoming keys exist in headers.
     // Any missing column is appended at the end without altering existing columns.
-    var incomingKeys = Object.keys(data).filter(function (k) {
-      return k !== 'sheet';
-    });
     var expected = (REQUIRED_HEADERS[tabName] || []).concat(incomingKeys);
     var missing = [];
 

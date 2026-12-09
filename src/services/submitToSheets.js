@@ -63,40 +63,19 @@ export async function submitBookingRequest(data) {
   });
 }
 
-const MAX_LICENCE_BYTES = 5 * 1024 * 1024;
-
-function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
-    reader.onerror = () => reject(reader.error);
-    reader.readAsDataURL(file);
-  });
-}
-
 export async function submitAgencyApplication(form) {
-  const { licence, ...rest } = form;
-
-  const payload = {
-    ...rest,
+  return postToSheet('Driver', {
     hp_field: form.hp_field || '',
-    services: Array.isArray(rest.services) ? rest.services.join(', ') : rest.services,
-    licence: '',
-    licenceName: licence?.name || '',
     date: new Date().toLocaleDateString('en-IN'),
     status: 'Pending',
-  };
-
-  if (licence) {
-    if (licence.size > MAX_LICENCE_BYTES) {
-      console.warn('[sheets] Licence is larger than 5 MB — sending the file name only.');
-    } else {
-      payload.licenceBase64 = await fileToBase64(licence);
-      payload.licenceMime = licence.type || 'application/octet-stream';
-    }
-  }
-
-  return postToSheet('Driver', payload);
+    fullName: form.fullName || '',
+    mobile: form.mobile || '',
+    email: form.email || '',
+    city: form.city || '',
+    experience: form.experience || '',
+    services: Array.isArray(form.services) ? form.services.join(', ') : (form.services || ''),
+    about: form.about || '',
+  });
 }
 
 export async function submitFeedback(data) {
