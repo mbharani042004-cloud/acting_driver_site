@@ -59,6 +59,45 @@ function normalizeKey_(k) {
   return KEY_ALIASES[clean] || clean;
 }
 
+function formatSheet_(sheet, colCount) {
+  var lastRow = sheet.getLastRow();
+  if (lastRow < 1 || colCount < 1) return;
+
+  sheet.getRange(1, 1, 1, colCount)
+    .setFontWeight('bold')
+    .setHorizontalAlignment('center')
+    .setVerticalAlignment('middle');
+
+  if (lastRow > 1) {
+    sheet.getRange(2, 1, lastRow - 1, colCount)
+      .setHorizontalAlignment('center')
+      .setVerticalAlignment('middle')
+      .setWrap(true);
+  }
+
+  for (var c = 1; c <= colCount; c++) {
+    sheet.autoResizeColumn(c);
+    var width = sheet.getColumnWidth(c);
+    if (width > 260) {
+      sheet.setColumnWidth(c, 260);
+    } else if (width < 120) {
+      sheet.setColumnWidth(c, 120);
+    }
+  }
+}
+
+/**
+ * Optional: run once from Apps Script editor to format existing Driver rows immediately.
+ */
+function formatDriverSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss || (SPREADSHEET_ID && ss.getId() !== SPREADSHEET_ID)) {
+    ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  }
+  var sheet = findSheet_(ss, TABS.Driver, 'Driver');
+  formatSheet_(sheet, sheet.getLastColumn());
+}
+
 function findSheet_(ss, tabName, key) {
   var exact = ss.getSheetByName(tabName);
   if (exact) return exact;
@@ -172,6 +211,7 @@ function doPost(e) {
     });
 
     sheet.appendRow(values);
+    formatSheet_(sheet, headers.length);
     SpreadsheetApp.flush();
 
     return json({ ok: true, tab: tabName, licence: data.licence || '' });
