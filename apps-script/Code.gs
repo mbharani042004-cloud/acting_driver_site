@@ -40,10 +40,24 @@ var REQUIRED_HEADERS = {
   ],
   Feedback: ['submittedAt', 'date', 'name', 'phone', 'message'],
   Driver: [
-    'submittedAt', 'date', 'status', 'fullName', 'mobile', 'email',
-    'city', 'experience', 'services', 'about'
+    'Full Name', 'Mobile Number', 'Email Address', 'City',
+    'Years of Experience', 'Services You Can Offer', 'About Yourself',
+    'Date', 'Status', 'Submitted At'
   ]
 };
+
+var KEY_ALIASES = {
+  mobilenumber: 'mobile',
+  emailaddress: 'email',
+  yearsofexperience: 'experience',
+  servicesyoucanoffer: 'services',
+  aboutyourself: 'about'
+};
+
+function normalizeKey_(k) {
+  var clean = String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+  return KEY_ALIASES[clean] || clean;
+}
 
 function findSheet_(ss, tabName, key) {
   var exact = ss.getSheetByName(tabName);
@@ -124,9 +138,9 @@ function doPost(e) {
     var missing = [];
 
     expected.forEach(function (k) {
-      var cleanK = String(k).toLowerCase().replace(/[^a-z0-9]/g, '');
+      var cleanK = normalizeKey_(k);
       var exists = headers.some(function (h) {
-        return String(h).toLowerCase().replace(/[^a-z0-9]/g, '') === cleanK;
+        return normalizeKey_(h) === cleanK;
       });
       if (!exists && missing.indexOf(k) === -1) {
         missing.push(k);
@@ -142,11 +156,11 @@ function doPost(e) {
 
     // Smart lookup: matches exact key or case/format-insensitive key
     function getVal(key) {
-      var cleanKey = String(key).toLowerCase().replace(/[^a-z0-9]/g, '');
+      var cleanKey = normalizeKey_(key);
       if (!cleanKey || cleanKey === 'sheet' || cleanKey === 'hpfield') return '';
       if (data[key] !== undefined && data[key] !== null) return data[key];
       for (var d in data) {
-        if (d.toLowerCase().replace(/[^a-z0-9]/g, '') === cleanKey) {
+        if (normalizeKey_(d) === cleanKey) {
           return data[d];
         }
       }
