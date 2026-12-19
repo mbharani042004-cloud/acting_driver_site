@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 export default function About() {
   return (
     <>
-      <section style={{ padding: '72px 24px 56px', background: 'var(--paper)', borderBottom: '1px solid var(--border-light)', textAlign: 'center' }}>
+      <section style={{ padding: '56px 24px 32px', background: 'var(--paper)', borderBottom: '1px solid var(--border-light)', textAlign: 'center' }}>
         <div style={{ maxWidth: '820px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.8rem', fontWeight: 700, lineHeight: 1.15, marginBottom: '20px', color: 'var(--text)' }}>
             About Ottuner – Professional Acting Driver Services in Chennai
@@ -17,9 +17,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section" style={{ background: 'var(--paper)' }}>
+      <section className="section" style={{ padding: '32px 24px 64px', background: 'var(--paper)' }}>
         <div style={{ maxWidth: '820px', margin: '0 auto' }}>
-          <div className="section-header" style={{ marginBottom: '20px' }}>
+          <div className="section-header" style={{ marginBottom: '14px' }}>
             <h2>Our Mission – Making Every Journey Comfortable</h2>
           </div>
           <p style={{ color: 'var(--text-secondary)', marginBottom: '14px', lineHeight: 1.8, textAlign: 'justify' }}>
