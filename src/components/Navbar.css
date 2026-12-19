@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 82px;
+  height: 78px;
 }
 .navbar-logo {
   display: flex;
@@ -147,7 +147,7 @@
   .nav-links {
     display: none;
     position: absolute;
-    top: 82px;
+    top: 78px;
     left: 0;
     right: 0;
     background: #0B0D13;
