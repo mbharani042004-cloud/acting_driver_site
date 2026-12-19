@@ -20,10 +20,9 @@ export const HeroSection = () => {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 w-full">
-        <div className="max-w-4xl lg:max-w-5xl space-y-8">
+        <div className="max-w-4xl lg:max-w-none space-y-8">
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.15]">
-
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[clamp(2rem,3.4vw,3rem)] lg:whitespace-nowrap font-extrabold tracking-tight text-white font-display leading-[1.15]">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F0B83E] via-[#D9A52A] to-[#B5841D]">
               Ottuner – Making Every Journey Comfortable and Safe
             </span>
