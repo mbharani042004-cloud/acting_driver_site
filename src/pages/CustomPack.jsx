@@ -4,7 +4,7 @@ import styles from './CustomPack.module.css';
 
 export default function CustomPack() {
   return (
-    <section className={styles.section} aria-labelledby="packages-title">
+    <section id="pricing" className={styles.section} style={{ scrollMarginTop: '84px' }} aria-labelledby="packages-title">
       <div className={styles.inner}>
         <header className={styles.header}>
           <span className={styles.eyebrow}>

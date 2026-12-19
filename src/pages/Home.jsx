@@ -1,8 +1,27 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import HeroSection from '../components/HeroSection';
 import CustomPack from './CustomPack';
 import FeedbackSection from '../components/FeedbackSection';
+
+const faqs = [
+  {
+    q: 'What are the charges for hiring a local driver in Chennai?',
+    a: 'Local packages start from ₹600 for 4 hours, with ₹100 for each additional hour. Night charges (after 10:15 PM) and early-morning charges (before 5:30 AM) are ₹100 extra.',
+  },
+  {
+    q: 'How do I book an acting driver quickly?',
+    a: 'Use the quick "Book a Driver" bar right at the top of the page by entering your pickup area and mobile number, or call us directly on 85086 46426 / message us on WhatsApp.',
+  },
+  {
+    q: 'Do you provide drivers for both manual and automatic cars?',
+    a: 'Yes, our experienced drivers are comfortable operating manual, automatic, hatchback, sedan, and SUV vehicles across Chennai and outstation routes.',
+  },
+  {
+    q: 'Are drivers available for outstation trips and late-night airport pickups?',
+    a: 'Yes, Ottuner operates 24/7 for airport transfers, same-day outstation trips (from ₹1,500 for 12 hours), and multi-day outstation journeys.',
+  },
+];
 
 const cities = [
   'Chennai', 'Coimbatore', 'Salem', 'Madurai', 'Trichy',
@@ -101,7 +120,21 @@ function CityTicker() {
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('airport');
+  const [openFaq, setOpenFaq] = useState(0);
+  const location = useLocation();
   const active = services.find((s) => s.id === activeTab);
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      }
+    }
+  }, [location.hash]);
 
   return (
     <>
@@ -112,7 +145,7 @@ export default function Home() {
       <CityTicker />
 
       {/* Services */}
-      <section className="services-section" id="services">
+      <section className="services-section" id="services" style={{ scrollMarginTop: '84px' }}>
         <div style={{ maxWidth: 'var(--max-w)', margin: '0 auto' }}>
           <div className="services-tabs">
             {services.map((s) => (
@@ -181,6 +214,50 @@ export default function Home() {
 
       {/* Feedback */}
       <FeedbackSection />
+
+      {/* FAQ */}
+      <section id="faq" className="px-4 pb-14 sm:px-6 sm:pb-16" style={{ background: 'var(--surface)', scrollMarginTop: '84px' }} aria-labelledby="faq-title">
+        <div className="mx-auto max-w-4xl">
+          <div className="text-center mb-8">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.5px] text-[#EAA428]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" aria-hidden="true" />
+              FAQ
+            </span>
+            <h2 id="faq-title" className="mt-2 font-display text-3xl font-bold text-[#0F172A] sm:text-4xl">
+              Frequently Asked Questions
+            </h2>
+          </div>
+
+          <div className="space-y-3">
+            {faqs.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div
+                  key={item.q}
+                  className="rounded-xl border border-line-light bg-paper shadow-[0_2px_10px_rgba(0,0,0,0.03)] overflow-hidden"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-[#0F172A] hover:text-[#D89520] transition-colors cursor-pointer"
+                  >
+                    <span className="text-[15px] sm:text-base">{item.q}</span>
+                    <span className="text-xl leading-none text-[#EAA428] font-bold shrink-0">
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-4 text-sm sm:text-[15px] leading-relaxed text-[#475569] border-t border-slate-100 pt-3">
+                      {item.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="cta-section">
