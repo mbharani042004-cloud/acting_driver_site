@@ -25,7 +25,7 @@ export const HeroSection = () => {
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-white font-display leading-[1.15]">
 
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F0B83E] via-[#D9A52A] to-[#B5841D]">
-              Making Every Journey Comfortable and Safe
+              Ottuner – Making Every Journey Comfortable and Safe
             </span>
           </h1>
 
