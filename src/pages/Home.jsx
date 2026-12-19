@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import HeroSection from '../components/HeroSection';
-import CardSpread from '../components/CardSpread';
 import CustomPack from './CustomPack';
 import FeedbackSection from '../components/FeedbackSection';
 
@@ -59,33 +58,6 @@ const services = [
       'Direct home drop',
       'No surge pricing at night',
     ],
-  },
-];
-
-const testimonials = [
-  {
-    from: 'Adyar, Chennai',
-    to: 'Chennai Airport',
-    date: '14 Sep 2026',
-    driver: 'Rajesh K.',
-    rating: '4.9',
-    quote: 'Rajesh arrived 15 minutes early. Car was clean, drive was smooth. I had a 6am flight and he made sure I was never worried about timing.',
-  },
-  {
-    from: 'T Nagar, Chennai',
-    to: ' Pondicherry',
-    date: '8 Sep 2026',
-    driver: 'Suresh M.',
-    rating: '4.8',
-    quote: 'Took my family on an outstation trip. Suresh knew every route, suggested good rest stops. Kids were comfortable the whole ride.',
-  },
-  {
-    from: 'Anna Nagar',
-    to: 'Velachery',
-    date: '12 Sep 2026',
-    driver: 'Vikram P.',
-    rating: '4.9',
-    quote: 'Booked a night driver after a late dinner party. Vikram was professional, careful, and got us home safely. Will book again.',
   },
 ];
 
@@ -190,33 +162,19 @@ export default function Home() {
       {/* Driver Packages */}
       <CustomPack />
 
-      {/* Why Choose Ottuner & Testimonials */}
-      <section className="testimonials-spread-section" style={{ background: 'var(--surface)' }}>
-        <div className="why-choose-grid">
-          <div className="why-choose-content">
-
-            <h2 className="why-choose-title">Why Choose Ottuner?</h2>
-            <ul className="why-choose-list">
-              {[
-                'Professional and experienced drivers',
-                'Reliable and convenient services',
-                'Flexible driving assistance',
-                'Customer-focused support',
-                'Comfortable and safe travel',
-              ].map((item) => (
-                <li className="why-choose-item" key={item}>
-                  <span className="why-choose-bullet" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="why-choose-cards">
-            <div className="why-choose-cards-header">
-              <h2 className="why-choose-title">Reviews from Customers</h2>
-            </div>
-            <CardSpread cards={testimonials} />
+      {/* Why Choose Ottuner */}
+      <section className="px-4 py-8 sm:px-6 sm:py-10" style={{ background: 'var(--surface)' }} aria-labelledby="why-choose-title">
+        <div className="mx-auto max-w-4xl">
+          <div className="rounded-2xl border border-line-light bg-paper px-6 py-9 shadow-[0_4px_20px_rgba(0,0,0,0.04)] sm:px-12 sm:py-11">
+            <h2
+              id="why-choose-title"
+              className="text-center font-display text-3xl font-bold text-[#0F172A] sm:text-4xl"
+            >
+              Why Choose Ottuner for Acting Driver Services in Chennai?
+            </h2>
+            <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg text-justify">
+              Ottuner is your trusted choice for professional acting driver services in Chennai. We connect customers with professional acting drivers who make everyday travel comfortable, safe, and convenient. Whether you need personal driver services for family trips, temporary driver services for short-term requirements, or experienced drivers in Chennai for daily transportation, Ottuner focuses on reliability, punctuality, and customer satisfaction. Choose Ottuner for dependable driving support and enjoy a stress-free journey every time.
+            </p>
           </div>
         </div>
       </section>

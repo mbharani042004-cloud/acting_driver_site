@@ -17,8 +17,8 @@ export default function FeedbackSection() {
             Your Experience Matters
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-[#475569] sm:text-lg">
-            At Ottuner, customer satisfaction is our priority. We value your feedback about our professional acting drivers and acting driver services in Chennai.
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#475569] sm:text-lg text-justify">
+            At Ottuner, customer satisfaction is our priority. We value your feedback about our professional acting drivers and acting driver services in Chennai. Share your experience with our personal driver services, temporary driver services, and experienced drivers in Chennai. Your valuable suggestions help us improve our service quality, provide reliable transportation, and deliver a comfortable and safe journey for every customer.
           </p>
 
           <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
