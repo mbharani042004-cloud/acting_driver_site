@@ -118,7 +118,7 @@ export const HeroSection = () => {
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <img
               src={heroDriverImg}
-              alt="Uniformed Ottuner acting driver standing beside a sedan in Chennai"
+              alt="Professional Acting Driver Services in Chennai by Ottuner"
               className="h-full w-full object-cover object-[76%_12%] sm:object-[72%_15%] lg:object-right-top"
             />
             {/* Dark left contrast scrim keeping the right-side driver vivid */}
@@ -134,7 +134,7 @@ export const HeroSection = () => {
             {/* Eyebrow + Gold Accent Line */}
             <div className="flex items-center gap-3.5 mb-5">
               <span className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#EAB308]">
-                Chennai Driver Service
+                Professional Acting Driver
               </span>
               <span className="h-[1.5px] w-12 bg-[#EAB308]/80 rounded-full" aria-hidden="true" />
             </div>
@@ -220,11 +220,10 @@ export const HeroSection = () => {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setTripType(tab)}
-                        className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition-all cursor-pointer ${
-                          isActive
-                            ? 'bg-[#FACC15] text-[#0A0D14] shadow-xs border border-[#FACC15]'
-                            : 'bg-white text-slate-700 border border-slate-200 hover:border-[#FACC15] hover:text-[#0F172A]'
-                        }`}
+                        className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition-all cursor-pointer ${isActive
+                          ? 'bg-[#FACC15] text-[#0A0D14] shadow-xs border border-[#FACC15]'
+                          : 'bg-white text-slate-700 border border-slate-200 hover:border-[#FACC15] hover:text-[#0F172A]'
+                          }`}
                       >
                         {tab}
                       </button>
