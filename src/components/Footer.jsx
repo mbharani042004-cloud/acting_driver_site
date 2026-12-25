@@ -23,7 +23,6 @@ export default function Footer() {
           <h4>Services</h4>
           <ul>
             <li><Link to="/booking-form">Book a driver</Link></li>
-            <li><Link to="/agency-form">Driver register</Link></li>
             <li><Link to="/booking-form">Airport transfer</Link></li>
             <li><Link to="/booking-form">Outstation trips</Link></li>
           </ul>
@@ -31,7 +30,6 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Contact</h4>
           <ul>
-            <li><a href="tel:8508646426">8508646426</a></li>
             <li><a href="mailto:mvishnu471@gmail.com">mvishnu471@gmail.com</a></li>
             <li>India</li>
           </ul>

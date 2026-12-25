@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Phone } from 'lucide-react';
 import Logo from './Logo';
 import './Navbar.css';
 
@@ -119,10 +118,6 @@ export default function Navbar() {
           <Link to="/booking-form" className="nav-book-btn" onClick={() => setOpen(false)}>
             Book a driver
           </Link>
-          <a href="tel:8508646426" className="nav-phone-pill" aria-label="Call Ottuner on 85086 46426">
-            <Phone className="w-4 h-4" />
-            <span>85086 46426</span>
-          </a>
         </div>
 
         <button

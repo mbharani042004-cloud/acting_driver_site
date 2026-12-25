@@ -258,19 +258,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* CTA */}
-      <section className="cta-section">
-        <h2>Need a driver today?</h2>
-        <p>Call us or book online. Available 24/7 across India.</p>
-        <div className="cta-phone">
-          <a href="tel:8508646426">8508646426</a>
-        </div>
-        <div className="cta-buttons">
-          <Link to="/booking-form" className="btn btn-ghost btn-lg" style={{ background: 'var(--paper)', color: 'var(--asphalt)' }}>Book a driver</Link>
-          <Link to="/contact" className="btn btn-ghost btn-lg">Contact us</Link>
-        </div>
-      </section>
     </>
   );
 }
