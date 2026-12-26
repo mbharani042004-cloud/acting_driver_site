@@ -1,120 +1,20 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { MapPin, Calendar, Clock, Phone, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import heroDriverImg from '../assets/images/hero_driver_chennai.jpg';
 
-const TRIP_TABS = ['Local', 'Outstation', 'Airport', 'Night'];
 const OWNER_WHATSAPP = '918508646426';
 const OWNER_PHONE = '8508646426';
 
-function getTodayIso() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function buildQuickWhatsAppUrl({ tripType, pickup, pickupDate, pickupTime, mobile }) {
-  const dateDisplay = pickupDate || 'Today';
-  const timeDisplay = pickupTime || 'As soon as possible';
-
-  const message = [
-    `*🚗 New Quick Driver Request - Ottuner*`,
-    ``,
-    `• *Service Type:* ${tripType}`,
-    `• *Pickup Area:* ${pickup}`,
-    `• *Date:* ${dateDisplay}`,
-    `• *Time:* ${timeDisplay}`,
-    `• *Mobile:* +91 ${mobile}`,
-  ].join('\n');
-
-  return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`;
-}
-
 export const HeroSection = () => {
-  const todayIso = getTodayIso();
-
-  const [tripType, setTripType] = useState('Local');
-  const [pickup, setPickup] = useState('');
-  const [pickupDate, setPickupDate] = useState('');
-  const [pickupTime, setPickupTime] = useState('');
-  const [mobile, setMobile] = useState('');
-  const [hpField, setHpField] = useState('');
-
-  const [dateInputType, setDateInputType] = useState('text');
-  const [timeInputType, setTimeInputType] = useState('text');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [submittedData, setSubmittedData] = useState(null);
-
   const directWhatsAppUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(
     'Hello Ottuner, I would like to book an acting driver in Chennai.'
   )}`;
-
-  const handleMobileChange = (e) => {
-    const digits = e.target.value.replace(/\D/g, '').slice(0, 10);
-    setMobile(digits);
-    if (error) setError('');
-  };
-
-  const handleQuickSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-
-    const cleanPickup = pickup.trim();
-    if (!cleanPickup) {
-      setError('Please enter your pickup area in Chennai.');
-      return;
-    }
-    if (!/^\d{10}$/.test(mobile)) {
-      setError('Please enter a valid 10-digit mobile number.');
-      return;
-    }
-
-    const requestPayload = {
-      tripType,
-      pickup: cleanPickup,
-      pickupDate: pickupDate || todayIso,
-      pickupTime: pickupTime || 'Flexible',
-      mobile,
-      notes: 'Quick booking via Hero bar',
-      hp_field: hpField,
-    };
-
-    const waUrl = buildQuickWhatsAppUrl({
-      tripType,
-      pickup: cleanPickup,
-      pickupDate: pickupDate || 'Today',
-      pickupTime: pickupTime || 'Flexible',
-      mobile,
-    });
-
-    try {
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    } catch { }
-
-    setLoading(true);
-    try {
-      const { submitBookingRequest } = await import('../services/submitToSheets');
-      await submitBookingRequest(requestPayload);
-    } catch (err) {
-      console.error('Quick booking sheet submission failed:', err);
-    }
-    setLoading(false);
-
-    setSubmittedData({
-      ...requestPayload,
-      waUrl,
-    });
-  };
 
   return (
     <section className="relative bg-[#090A0D] text-white overflow-hidden">
       {/* Main Hero Canvas */}
       <div className="relative mx-auto max-w-[1280px]">
-        {/* Background Photo Layer */}
-        <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[590px] flex flex-col justify-between px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-6 sm:pb-8">
+        <div className="relative min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] flex flex-col justify-center px-4 sm:px-6 lg:px-8 py-14 sm:py-16 lg:py-20">
+          {/* Background Photo Layer */}
           <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
             <img
               src={heroDriverImg}
@@ -130,7 +30,7 @@ export const HeroSection = () => {
           </div>
 
           {/* Foreground Left Content */}
-          <div className="relative z-10 max-w-xl lg:max-w-[540px] pt-2 pb-8 lg:pb-12">
+          <div className="relative z-10 max-w-xl lg:max-w-[540px]">
             {/* Main Headline */}
             <h1 className="text-[1.95rem] sm:text-[2.65rem] lg:text-[3rem] font-extrabold leading-[1.12] tracking-tight text-white mb-4">
               Professional Acting Driver Services in{' '}
@@ -177,186 +77,6 @@ export const HeroSection = () => {
                 <span>Call Now</span>
               </a>
             </div>
-          </div>
-
-          {/* Floating White Quick Booking Card */}
-          <div className="relative z-20 w-full rounded-2xl bg-white p-4 sm:p-6 text-[#0F172A] shadow-[0_24px_60px_rgba(0,0,0,0.45)] border border-slate-100">
-            <form onSubmit={handleQuickSubmit} noValidate>
-              {/* Anti-bot honeypot */}
-              <div className="hidden" aria-hidden="true">
-                <input
-                  type="text"
-                  name="hp_field"
-                  value={hpField}
-                  onChange={(e) => setHpField(e.target.value)}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
-
-              {/* Card Header: Title + Trip Type Tabs */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
-                <h2 className="text-xl sm:text-[1.45rem] font-extrabold tracking-tight text-[#0F172A]">
-                  Book a Journey
-                </h2>
-
-                <span className="hidden sm:inline-block h-6 w-px bg-slate-200" aria-hidden="true" />
-
-                <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Trip type">
-                  {TRIP_TABS.map((tab) => {
-                    const isActive = tripType === tab;
-                    return (
-                      <button
-                        key={tab}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setTripType(tab)}
-                        className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition-all cursor-pointer ${isActive
-                          ? 'bg-[#FACC15] text-[#0A0D14] shadow-xs border border-[#FACC15]'
-                          : 'bg-white text-slate-700 border border-slate-200 hover:border-[#FACC15] hover:text-[#0F172A]'
-                          }`}
-                      >
-                        {tab}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 4 Input Fields + Request Driver Button */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.9fr_1.15fr_auto] gap-3 items-stretch">
-                {/* 1. Pickup area */}
-                <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 focus-within:border-[#FACC15] focus-within:ring-2 focus-within:ring-[#FACC15]/25 transition-all cursor-text">
-                  <MapPin className="h-5 w-5 text-slate-600 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold text-slate-800 leading-tight mb-0.5">
-                      Pickup area
-                    </span>
-                    <input
-                      type="text"
-                      value={pickup}
-                      onChange={(e) => {
-                        setPickup(e.target.value);
-                        if (error) setError('');
-                      }}
-                      placeholder="Enter location"
-                      className="w-full border-0 bg-transparent p-0 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0"
-                    />
-                  </div>
-                </label>
-
-                {/* 2. Date */}
-                <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 focus-within:border-[#FACC15] focus-within:ring-2 focus-within:ring-[#FACC15]/25 transition-all cursor-pointer">
-                  <Calendar className="h-5 w-5 text-slate-600 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold text-slate-800 leading-tight mb-0.5">
-                      Date
-                    </span>
-                    <input
-                      type={dateInputType}
-                      min={todayIso}
-                      value={pickupDate}
-                      onFocus={() => setDateInputType('date')}
-                      onBlur={() => {
-                        if (!pickupDate) setDateInputType('text');
-                      }}
-                      onChange={(e) => setPickupDate(e.target.value)}
-                      placeholder="Today"
-                      className="w-full border-0 bg-transparent p-0 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-0"
-                    />
-                  </div>
-                </label>
-
-                {/* 3. Time */}
-                <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 focus-within:border-[#FACC15] focus-within:ring-2 focus-within:ring-[#FACC15]/25 transition-all cursor-pointer">
-                  <Clock className="h-5 w-5 text-slate-600 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold text-slate-800 leading-tight mb-0.5">
-                      Time
-                    </span>
-                    <input
-                      type={timeInputType}
-                      value={pickupTime}
-                      onFocus={() => setTimeInputType('time')}
-                      onBlur={() => {
-                        if (!pickupTime) setTimeInputType('text');
-                      }}
-                      onChange={(e) => setPickupTime(e.target.value)}
-                      placeholder="Select time"
-                      className="w-full border-0 bg-transparent p-0 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-0"
-                    />
-                  </div>
-                </label>
-
-                {/* 4. Mobile number */}
-                <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 focus-within:border-[#FACC15] focus-within:ring-2 focus-within:ring-[#FACC15]/25 transition-all cursor-text">
-                  <Phone className="h-5 w-5 text-slate-600 shrink-0" />
-                  <div className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-semibold text-slate-800 leading-tight mb-0.5">
-                      Mobile number
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-semibold text-slate-900 select-none">+91</span>
-                      <input
-                        type="tel"
-                        inputMode="numeric"
-                        maxLength={10}
-                        value={mobile}
-                        onChange={handleMobileChange}
-                        placeholder="Enter number"
-                        className="w-full border-0 bg-transparent p-0 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-0"
-                      />
-                    </div>
-                  </div>
-                </label>
-
-                {/* 5. Request Driver CTA */}
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="sm:col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] active:bg-[#CA8A04] px-6 py-3.5 text-[15px] font-bold text-[#0A0D14] shadow-[0_6px_18px_rgba(250,204,21,0.35)] transition-all hover:-translate-y-0.5 disabled:opacity-60 whitespace-nowrap cursor-pointer"
-                >
-                  <span>{loading ? 'Sending...' : 'Book a Journey'}</span>
-                  <ArrowRight className="h-4 w-4 stroke-[2.5]" />
-                </button>
-              </div>
-
-              {/* Validation Error or Confirmation Feedback */}
-              {error && (
-                <p className="mt-3 text-xs sm:text-sm font-medium text-red-600" role="alert">
-                  {error}
-                </p>
-              )}
-
-              {submittedData && !error && (
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs sm:text-sm text-emerald-900">
-                  <div className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                    <span>
-                      Request received for <strong>{submittedData.pickup}</strong> ({submittedData.tripType}). Our team will call{' '}
-                      <strong>+91 {submittedData.mobile}</strong> shortly.
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={submittedData.waUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-emerald-700 underline hover:text-emerald-900"
-                    >
-                      Open WhatsApp
-                    </a>
-                    <Link
-                      to="/booking-form"
-                      className="font-semibold text-slate-700 underline hover:text-slate-900"
-                    >
-                      Full Booking Form
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </form>
           </div>
         </div>
       </div>
