@@ -205,7 +205,7 @@ export const HeroSection = () => {
               {/* Card Header: Title + Trip Type Tabs */}
               <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
                 <h2 className="text-xl sm:text-[1.45rem] font-extrabold tracking-tight text-[#0F172A]">
-                  Book a Driver
+                  Book a Journey
                 </h2>
 
                 <span className="hidden sm:inline-block h-6 w-px bg-slate-200" aria-hidden="true" />

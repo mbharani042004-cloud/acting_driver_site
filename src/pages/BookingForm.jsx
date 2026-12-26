@@ -111,7 +111,7 @@ export default function BookingForm() {
       <div className="form-wrapper">
         <div className="form-card">
           <div className="form-header">
-            <h1>Book a Driver</h1>
+            <h1>Book a Journey</h1>
             <p>Fill in your journey details and we will match you with the perfect driver</p>
           </div>
 
@@ -229,7 +229,7 @@ export default function BookingForm() {
 
             <div className="form-actions">
               <button type="submit" className="btn btn-primary btn-full btn-lg" disabled={loading}>
-                {loading ? 'Submitting...' : 'Book a Driver'}
+                {loading ? 'Submitting...' : 'Book a Journey'}
               </button>
             </div>
           </form>

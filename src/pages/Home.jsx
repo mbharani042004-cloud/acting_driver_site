@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: 'How do I book an acting driver quickly?',
-    a: 'Use the quick "Book a Driver" bar right at the top of the page by entering your pickup area and mobile number, or call us directly on 85086 46426 / message us on WhatsApp.',
+    a: 'Use the quick "Book a Journey" bar right at the top of the page by entering your pickup area and mobile number, or call us directly on 85086 46426 / message us on WhatsApp.',
   },
   {
     q: 'Do you provide drivers for both manual and automatic cars?',

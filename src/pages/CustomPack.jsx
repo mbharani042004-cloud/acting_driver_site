@@ -71,7 +71,7 @@ export default function CustomPack() {
 
             <div className={styles.cardFooter}>
               <Link to="/booking-form" className={`btn btn-primary ${styles.cardBtn}`}>
-                Book a driver
+                Book a journey
               </Link>
             </div>
           </SpotlightCard>

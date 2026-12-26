@@ -116,7 +116,7 @@ export default function Navbar() {
 
         <div className="nav-right">
           <Link to="/booking-form" className="nav-book-btn" onClick={() => setOpen(false)}>
-            Book a driver
+            Book a journey
           </Link>
         </div>
 

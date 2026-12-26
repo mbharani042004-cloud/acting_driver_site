@@ -59,7 +59,7 @@ export default function Contact() {
             </p>
             <div className="contact-actions">
               <Link to="/booking-form" className="btn btn-primary btn-lg" style={{ justifyContent: 'center' }}>
-                Book a driver
+                Book a journey
               </Link>
               <Link to="/agency-form" className="btn btn-outline btn-lg" style={{ justifyContent: 'center' }}>
                 Driver register
