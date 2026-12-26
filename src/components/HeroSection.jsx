@@ -34,7 +34,7 @@ export const HeroSection = () => {
             {/* Main Headline */}
             <h1 className="text-[1.95rem] sm:text-[2.65rem] lg:text-[3rem] font-extrabold leading-[1.12] tracking-tight text-white mb-4">
               Professional Acting Driver Services in{' '}
-              <span className="text-[#FACC15]">Chennai by Ottuner</span>
+              <span className="text-[#EAA428]">Chennai by Ottuner</span>
             </h1>
 
             {/* Subheadline */}
@@ -45,7 +45,7 @@ export const HeroSection = () => {
             {/* Pricing Highlight */}
             <div className="flex items-baseline flex-wrap gap-2.5 mb-7">
               <span className="text-xl sm:text-2xl font-medium text-white">From</span>
-              <span className="text-3xl sm:text-[2.6rem] font-extrabold text-[#FACC15] tracking-tight leading-none">
+              <span className="text-3xl sm:text-[2.6rem] font-extrabold text-[#EAA428] tracking-tight leading-none">
                 &#8377;600
               </span>
               <span className="text-xl sm:text-2xl font-medium text-white">for 4 hours</span>
@@ -71,7 +71,7 @@ export const HeroSection = () => {
 
               <a
                 href={`tel:${OWNER_PHONE}`}
-                className="inline-flex items-center gap-2.5 text-[15px] sm:text-base font-semibold text-white hover:text-[#FACC15] transition-colors"
+                className="inline-flex items-center gap-2.5 text-[15px] sm:text-base font-semibold text-white hover:text-[#EAA428] transition-colors"
               >
                 <Phone className="h-5 w-5 text-white/90" />
                 <span>Call Now</span>
