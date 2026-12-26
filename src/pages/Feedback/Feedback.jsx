@@ -12,6 +12,9 @@ const initialForm = {
   comments: '',
 };
 
+const toTitleCase = (str) =>
+  str.toLowerCase().replace(/(^|\s)([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+
 export default function Feedback() {
   const [formData, setFormData] = useState(initialForm);
   const [rating, setRating] = useState(0);
@@ -22,7 +25,9 @@ export default function Feedback() {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const formattedValue =
+      name === 'fullName' || name === 'driverName' ? toTitleCase(value) : value;
+    setFormData((prev) => ({ ...prev, [name]: formattedValue }));
     setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
@@ -96,10 +101,10 @@ export default function Feedback() {
                 ✓
               </div>
               <h1 className="mt-5 font-display text-2xl font-bold text-navy sm:text-3xl">
-                Thank you for your feedback!
+                Thank You For Your Feedback!
               </h1>
               <p className="mt-2 text-sm text-ink sm:text-base">
-                Your feedback has been received successfully.
+                Your Feedback Has Been Received Successfully.
               </p>
               <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
                 <button
@@ -107,13 +112,13 @@ export default function Feedback() {
                   onClick={resetForm}
                   className="rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                 >
-                  Give another feedback
+                  Give Another Feedback
                 </button>
                 <Link
                   to="/reviews"
                   className="rounded-lg border border-line bg-white px-6 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-navy hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                 >
-                  View client reviews
+                  View Client Reviews
                 </Link>
               </div>
             </div>
@@ -128,7 +133,7 @@ export default function Feedback() {
                   Share Your Feedback
                 </h1>
                 <p className="mt-2 text-sm text-ink sm:text-base">
-                  Tell us about your experience with our acting driver service.
+                  Tell Us About Your Experience With Our Acting Driver Service.
                 </p>
               </header>
 
@@ -147,7 +152,7 @@ export default function Feedback() {
                         id="fullName"
                         name="fullName"
                         type="text"
-                        placeholder="Your full name"
+                        placeholder="Your Full Name"
                         value={formData.fullName}
                         onChange={handleChange}
                         className={fieldClass('fullName')}
@@ -165,7 +170,7 @@ export default function Feedback() {
                         id="phone"
                         name="phone"
                         type="tel"
-                        placeholder="Your phone number"
+                        placeholder="Your Phone Number"
                         value={formData.phone}
                         onChange={handleChange}
                         className={fieldClass('phone')}
@@ -181,7 +186,7 @@ export default function Feedback() {
                         id="driverName"
                         name="driverName"
                         type="text"
-                        placeholder="Driver who served you"
+                        placeholder="Driver Who Served You"
                         value={formData.driverName}
                         onChange={handleChange}
                         className={fieldClass('driverName')}
@@ -249,7 +254,7 @@ export default function Feedback() {
                         You rated us {rating} out of 5
                       </p>
                     ) : (
-                      <p className="mt-3 text-sm text-muted">Tap a star to rate us</p>
+                      <p className="mt-3 text-sm text-muted">Tap A Star To Rate Us</p>
                     )}
                     {errors.rating && (
                       <span className={errorClass}>{errors.rating}</span>
@@ -329,7 +334,7 @@ export default function Feedback() {
                     id="comments"
                     name="comments"
                     rows="4"
-                    placeholder="Tell us about your experience..."
+                    placeholder="Tell Us About Your Experience..."
                     value={formData.comments}
                     onChange={handleChange}
                     className={`${fieldClass('comments')} resize-y`}
@@ -353,7 +358,7 @@ export default function Feedback() {
             to="/"
             className="font-semibold text-navy underline-offset-4 transition-colors hover:underline"
           >
-            ← Back to home
+            ← Back To Home
           </Link>
         </p>
       </div>
