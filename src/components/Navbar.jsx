@@ -105,11 +105,6 @@ export default function Navbar() {
               Driver Registration
             </Link>
           </li>
-          <li className="nav-mobile-only">
-            <Link to="/contact" className={isRouteActive('/contact') ? 'active' : ''} onClick={() => setOpen(false)}>
-              Contact
-            </Link>
-          </li>
         </ul>
 
         <div className="nav-right">

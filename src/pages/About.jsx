@@ -63,7 +63,6 @@ export default function About() {
         <p>Verified drivers, available now.</p>
         <div className="cta-buttons">
           <Link to="/booking-form" className="btn btn-primary btn-lg">Book a journey</Link>
-          <Link to="/contact" className="btn btn-ghost btn-lg">Contact us</Link>
         </div>
       </section>
     </>
