@@ -11,7 +11,8 @@ export default function Navbar() {
 
   const isHomeActive = location.pathname === '/' && !location.hash;
   const isSectionActive = (hash) => location.pathname === '/' && location.hash === hash;
-  const isRouteActive = (path) => location.pathname === path;
+  const isRouteActive = (path) =>
+    location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -87,6 +88,15 @@ export default function Navbar() {
             >
               FAQ
             </button>
+          </li>
+          <li>
+            <Link
+              to="/blog"
+              className={isRouteActive('/blog') ? 'active' : ''}
+              onClick={() => setOpen(false)}
+            >
+              Blog
+            </Link>
           </li>
 
           {/* Secondary routes available inside mobile drawer */}

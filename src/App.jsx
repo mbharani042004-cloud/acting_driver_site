@@ -9,6 +9,8 @@ import AgencyForm from './pages/AgencyForm';
 import BookingForm from './pages/BookingForm';
 import Feedback from './pages/Feedback/Feedback';
 import Reviews from './pages/Reviews/Reviews';
+import Blog from './pages/Blog/Blog';
+import BlogPost from './pages/Blog/BlogPost';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -37,6 +39,8 @@ function App() {
           <Route path="/services" element={<Home />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/reviews" element={<Reviews />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
         </Routes>
       </main>
       <Footer />
