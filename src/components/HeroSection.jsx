@@ -133,17 +133,17 @@ export const HeroSection = () => {
           <div className="relative z-10 max-w-xl lg:max-w-[540px] pt-2 pb-8 lg:pb-12">
             {/* Eyebrow + Gold Accent Line */}
             <div className="flex items-center gap-3.5 mb-5">
-              <span className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#EAB308]">
+              <h1 className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.22em] text-[#EAB308]">
                 Professional Acting Driver Services in Chennai by Ottuner
-              </span>
+              </h1>
               <span className="h-[1.5px] w-12 bg-[#EAB308]/80 rounded-full" aria-hidden="true" />
             </div>
 
             {/* Bold Stacked Headline */}
-            <h1 className="text-[2.45rem] sm:text-[3.35rem] lg:text-[3.85rem] font-extrabold leading-[1.06] tracking-tight text-white mb-4">
+            <span className="text-[2.45rem] sm:text-[3.35rem] lg:text-[3.85rem] font-extrabold leading-[1.06] tracking-tight text-white mb-4">
               Need a Driver
               <span className="block text-[#FACC15]">for Your Car?</span>
-            </h1>
+            </span>
 
             {/* Subheadline */}
             <p className="text-[15.5px] sm:text-[18px] text-[#E5E7EB] leading-relaxed font-normal mb-6">
