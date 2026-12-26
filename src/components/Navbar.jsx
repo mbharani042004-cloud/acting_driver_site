@@ -21,15 +21,13 @@ export default function Navbar() {
 
   const handleSectionLink = (sectionId) => {
     setOpen(false);
+    navigate(`/#${sectionId}`, { replace: location.pathname === '/' });
     if (location.pathname === '/') {
       const el = document.getElementById(sectionId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.history.replaceState(null, '', `/#${sectionId}`);
-        return;
       }
     }
-    navigate(`/#${sectionId}`);
   };
 
   return (

@@ -68,14 +68,14 @@
 .nav-links button:hover {
   color: #FFFFFF;
 }
-.nav-links a:hover::after,
-.nav-links button:hover::after,
 .nav-links a.active::after,
 .nav-links button.active::after {
   transform: scaleX(1);
 }
 .nav-links a.active,
-.nav-links button.active {
+.nav-links button.active,
+.nav-links a.active:hover,
+.nav-links button.active:hover {
   color: #FACC15;
   font-weight: 600;
 }
