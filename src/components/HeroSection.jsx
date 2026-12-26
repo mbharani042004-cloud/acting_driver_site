@@ -140,14 +140,14 @@ export const HeroSection = () => {
             </div>
 
             {/* Bold Stacked Headline */}
-            <span className="text-[2.45rem] sm:text-[3.35rem] lg:text-[3.85rem] font-extrabold leading-[1.06] tracking-tight text-white mb-4">
+            <span className="block text-[2.45rem] sm:text-[3.35rem] lg:text-[3.85rem] font-extrabold leading-[1.06] tracking-tight text-white mb-4">
               Need a Driver
               <span className="block text-[#FACC15]">for Your Car?</span>
             </span>
 
             {/* Subheadline */}
-            <p className="text-[15.5px] sm:text-[18px] text-[#E5E7EB] leading-relaxed font-normal mb-6">
-              Local trips, airport transfers and outstation journeys.
+            <p className="text-[15px] sm:text-[17px] text-[#E5E7EB] leading-relaxed font-normal mb-6 text-justify">
+              Professional acting driver services in Chennai. Ottuner is your trusted choice for professional acting drivers who make everyday travel comfortable, safe, and convenient.
             </p>
 
             {/* Pricing Highlight */}
