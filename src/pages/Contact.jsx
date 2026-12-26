@@ -40,7 +40,7 @@ export default function Contact() {
               <div className="info-row-icon">&#128205;</div>
               <div>
                 <strong>Address</strong>
-                <span>India</span>
+                <span>Chennai</span>
               </div>
             </div>
             <div className="info-row">

@@ -325,7 +325,7 @@ export const HeroSection = () => {
                   disabled={loading}
                   className="sm:col-span-2 lg:col-span-1 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] active:bg-[#CA8A04] px-6 py-3.5 text-[15px] font-bold text-[#0A0D14] shadow-[0_6px_18px_rgba(250,204,21,0.35)] transition-all hover:-translate-y-0.5 disabled:opacity-60 whitespace-nowrap cursor-pointer"
                 >
-                  <span>{loading ? 'Sending...' : 'Request Driver'}</span>
+                  <span>{loading ? 'Sending...' : 'Book a Journey'}</span>
                   <ArrowRight className="h-4 w-4 stroke-[2.5]" />
                 </button>
               </div>

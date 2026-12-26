@@ -9,7 +9,7 @@ export default function Footer() {
           <Link to="/" style={{ textDecoration: 'none' }} aria-label="Ottuner Home">
             <Logo variant="footer" />
           </Link>
-          <p>Verified professional drivers, available around the clock. Airport transfers, outstation trips, daily commutes, and night drives across India.</p>
+          <p>Verified professional drivers, available around the clock. Airport transfers, outstation trips, daily commutes, and night drives across Chennai.</p>
         </div>
         <div className="footer-col">
           <h4>Navigate</h4>
@@ -31,7 +31,7 @@ export default function Footer() {
           <h4>Contact</h4>
           <ul>
             <li><a href="mailto:mvishnu471@gmail.com">mvishnu471@gmail.com</a></li>
-            <li>India</li>
+            <li>Chennai</li>
           </ul>
         </div>
       </div>
