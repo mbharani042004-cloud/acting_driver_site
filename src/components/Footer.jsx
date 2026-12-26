@@ -21,9 +21,9 @@ export default function Footer() {
         <div className="footer-col">
           <h4>Services</h4>
           <ul>
-            <li><Link to="/booking-form">Book a journey</Link></li>
-            <li><Link to="/booking-form">Airport transfer</Link></li>
-            <li><Link to="/booking-form">Outstation trips</Link></li>
+            <li><Link to="/booking-form">Book a Journey</Link></li>
+            <li><Link to="/booking-form">Airport Transfer</Link></li>
+            <li><Link to="/booking-form">Outstation Trips</Link></li>
           </ul>
         </div>
         <div className="footer-col">
