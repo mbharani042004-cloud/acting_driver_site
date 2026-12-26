@@ -81,11 +81,11 @@ export default function Feedback() {
   };
 
   const fieldClass = (name) =>
-    `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-navy transition-colors duration-150 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-navy/15 ${
-      errors[name] ? 'border-red-500' : 'border-line focus:border-navy'
+    `w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#0F172A] transition-colors duration-150 placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-[#EAA428]/25 ${
+      errors[name] ? 'border-red-500' : 'border-line focus:border-[#EAA428]'
     }`;
 
-  const labelClass = 'mb-1.5 block text-sm font-semibold text-navy';
+  const labelClass = 'mb-1.5 block text-sm font-semibold text-[#0F172A]';
   const errorClass = 'mt-1 block text-xs font-medium text-red-600';
 
   return (
@@ -95,12 +95,12 @@ export default function Feedback() {
           {submitted ? (
             <div className="py-8 text-center" role="status">
               <div
-                className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy text-2xl text-white"
+                className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#EAA428] text-2xl font-bold text-black"
                 aria-hidden="true"
               >
                 ✓
               </div>
-              <h1 className="mt-5 font-display text-2xl font-bold text-navy sm:text-3xl">
+              <h1 className="mt-5 font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
                 Thank You For Your Feedback!
               </h1>
               <p className="mt-2 text-sm text-ink sm:text-base">
@@ -110,13 +110,13 @@ export default function Feedback() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="rounded-lg bg-navy px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="rounded-lg bg-gradient-to-b from-[#EAA428] to-[#D89520] hover:from-[#F3B038] hover:to-[#E39F25] px-6 py-3 text-sm font-bold uppercase tracking-wider text-black shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg cursor-pointer"
                 >
                   Give Another Feedback
                 </button>
                 <Link
                   to="/reviews"
-                  className="rounded-lg border border-line bg-white px-6 py-3 text-sm font-semibold text-navy transition-all duration-200 hover:-translate-y-0.5 hover:border-navy hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="rounded-lg border border-[#E2E8F0] bg-white px-6 py-3 text-sm font-semibold text-[#0F172A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EAA428] hover:text-[#EAA428] hover:shadow-sm"
                 >
                   View Client Reviews
                 </Link>
@@ -125,11 +125,11 @@ export default function Feedback() {
           ) : (
             <>
               <header className="mb-8 border-b border-line-light pb-6 text-center">
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.5px] text-navy">
-                  <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.5px] text-[#EAA428]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EAA428]" aria-hidden="true" />
                   Feedback
                 </span>
-                <h1 className="mt-3 font-display text-3xl font-bold text-navy">
+                <h1 className="mt-3 font-display text-3xl font-bold text-[#0F172A]">
                   Share Your Feedback
                 </h1>
                 <p className="mt-2 text-sm text-ink sm:text-base">
@@ -139,7 +139,7 @@ export default function Feedback() {
 
               <form onSubmit={handleSubmit} noValidate>
                 <fieldset className="mb-7">
-                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-navy">
+                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-[#0F172A]">
                     Customer Information
                   </legend>
 
@@ -216,7 +216,7 @@ export default function Feedback() {
                 </fieldset>
 
                 <fieldset className="mb-7">
-                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-navy">
+                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-[#0F172A]">
                     Overall Experience
                   </legend>
 
@@ -239,8 +239,8 @@ export default function Feedback() {
                             onMouseEnter={() => setHovered(star)}
                             onMouseLeave={() => setHovered(0)}
                             aria-label={`Rate ${star} out of 5`}
-                            className={`px-1 text-3xl leading-none transition-transform duration-150 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                              active ? 'text-navy' : 'text-muted'
+                            className={`px-1 text-3xl leading-none transition-transform duration-150 hover:scale-110 cursor-pointer ${
+                              active ? 'text-[#EAA428]' : 'text-slate-300'
                             }`}
                           >
                             {active ? '★' : '☆'}
@@ -250,7 +250,7 @@ export default function Feedback() {
                     </div>
 
                     {rating > 0 ? (
-                      <p className="mt-3 text-sm font-semibold text-navy">
+                      <p className="mt-3 text-sm font-semibold text-[#0F172A]">
                         You rated us {rating} out of 5
                       </p>
                     ) : (
@@ -263,7 +263,7 @@ export default function Feedback() {
                 </fieldset>
 
                 <fieldset className="mb-7">
-                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-navy">
+                  <legend className="mb-4 font-display text-base font-bold uppercase tracking-wide text-[#0F172A]">
                     Service Details
                   </legend>
 
@@ -344,7 +344,7 @@ export default function Feedback() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full rounded-lg bg-navy px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-dark hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                  className="w-full rounded-lg bg-gradient-to-b from-[#EAA428] to-[#D89520] hover:from-[#F3B038] hover:to-[#E39F25] px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-black shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 cursor-pointer"
                 >
                   {loading ? 'Submitting...' : 'Submit Feedback'}
                 </button>
@@ -356,7 +356,7 @@ export default function Feedback() {
         <p className="mt-6 text-center text-sm text-ink">
           <Link
             to="/"
-            className="font-semibold text-navy underline-offset-4 transition-colors hover:underline"
+            className="font-semibold text-[#0F172A] underline-offset-4 transition-colors hover:text-[#EAA428] hover:underline"
           >
             ← Back To Home
           </Link>
